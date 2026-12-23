@@ -37,5 +37,5 @@ while true do
     if not ok then
         warn("ส่งข้อมูลไม่สำเร็จ:", err)
     end
-    task.wait(30)
+    task.wait(1)
 end
