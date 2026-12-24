@@ -1,0 +1,84 @@
+-- โหลด Library ของ Wind UI
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+
+-- สร้างหน้าต่างหลัก (Window)
+local Window = WindUI:CreateWindow({
+    Title = "SEI Hub",
+    Icon = "rbxassetid://10888331510",
+    Author = "By User",
+    Folder = "WindUI_Combat"
+})
+
+-- สร้างแท็บ (Tab)
+local M = Window:Tab({
+    Title = "Main",
+    Icon = "menu"
+})
+
+-- ตั้งค่าระบบการตี
+local players = game:GetService("Players")
+local localPlayer = players.LocalPlayer
+local remote = game:GetService("ReplicatedStorage"):WaitForChild("Characters"):WaitForChild("Combat"):WaitForChild("Remotes"):WaitForChild("ComboEndRemote")
+
+local killAuraAll = false       -- สถานะปุ่มตีทุกคนทั้งแมพ
+local killAuraDistance = false  -- Status ปุ่มตีเฉพาะในระยะ 10 Studs
+
+-- ปุ่มที่ 1: ตีทุกคน (ทั้งแมพ ไม่สนระยะทาง)
+M:Toggle({
+    Title = "Kill All",
+    CurrentValue = false,
+    Callback = function(Value)
+        killAuraAll = Value
+        if killAuraAll then
+            task.spawn(function()
+                while killAuraAll do
+                    for _, player in pairs(players:GetPlayers()) do
+                        if player ~= localPlayer and player.Character and player.Character:FindFirstChild("Humanoid") and player.Character.Humanoid.Health > 0 then
+                            local targetCharacter = workspace:FindFirstChild(player.Name)
+                            if targetCharacter then
+                                remote:FireServer(targetCharacter)
+                            end
+                        end
+                    end
+                    task.wait(0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0)
+                end
+            end)
+        end
+    end
+})
+
+-- ✅ ประกาศตรงนี้ก่อนเลย (บนสุด ก่อน Toggle และ Input)
+
+
+local killAuraDistance = false
+local range = 30
+
+M:Toggle({
+    Title = "Kill Aura",
+    CurrentValue = false,
+    Callback = function(Value)
+        killAuraDistance = Value
+
+        if killAuraDistance then
+            task.spawn(function()
+                while killAuraDistance do
+                    if localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                        local myRoot = localPlayer.Character.HumanoidRootPart
+
+                        for _, player in pairs(players:GetPlayers()) do
+                            if player ~= localPlayer
+                            and player.Character
+                            and player.Character:FindFirstChild("Humanoid")
+                            and player.Character.Humanoid.Health > 0
+                            and player.Character:FindFirstChild("HumanoidRootPart") then
+
+                                local targetRoot = player.Character.HumanoidRootPart
+                                local distance = (myRoot.Position - targetRoot.Position).Magnitude
+
+                                if distance <= range then
+                                    remote:FireServer(player.Character)
+                                end
+                            end
+                        end
+                    end
+                    task.wait(0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/
